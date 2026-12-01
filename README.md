@@ -325,6 +325,12 @@ src/
 pyproject.toml
 ```
 
+The steps in this guide can be automated by running the following command (assuming you have an up-to-date version of [`jutility`](https://github.com/jakelevi1996/jutility) installed):
+
+```
+jutility init juml
+```
+
 ### Define models
 
 Start by defining an interface class for your models in `src/MYPROJ/models/INTERFACE.py` which is a subclass of [`juml.models.Model`](https://github.com/jakelevi1996/juml/blob/main/src/juml/models/model.py) (see [`juml.models.FeedForwardModel`](https://github.com/jakelevi1996/juml/blob/main/src/juml/models/ff.py) for an example):
