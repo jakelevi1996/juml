@@ -51,6 +51,18 @@ def entropy_binary(x: torch.Tensor) -> torch.Tensor:
 def entropy_categorical(x: torch.Tensor, dim: int) -> torch.Tensor:
     return -torch.xlogy(x, x).sum(dim)
 
+def argmax_onehot(x: torch.Tensor, dim: int) -> torch.Tensor:
+    am = x.argmax(dim)
+    nc = x.shape[dim]
+    dt = x.dtype
+    return torch.nn.functional.one_hot(am, nc).to(dt)
+
+def argmin_onehot(x: torch.Tensor, dim: int) -> torch.Tensor:
+    am = x.argmin(dim)
+    nc = x.shape[dim]
+    dt = x.dtype
+    return torch.nn.functional.one_hot(am, nc).to(dt)
+
 def safe_divide(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
     return torch.where(b != 0.0, a / b, 0.0)
 
