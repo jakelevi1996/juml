@@ -53,6 +53,7 @@ def get_command() -> juml.commands.Command:
             "seed": 0,
             "epochs": 200,
             "batch_size": 100,
+            "print_level": 0,
             "save_model": True,
             "dataset": "Xor",
             "model": "ReluMlp",

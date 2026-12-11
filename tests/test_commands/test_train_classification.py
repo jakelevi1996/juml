@@ -4,9 +4,10 @@ def test_mlp_xor():
     command = juml.commands.TrainClassification.init_framework_command()
     command.update(
         {
-            "seed": 0,
+            "seed": 2,
             "epochs": 1,
             "batch_size": 100,
+            "print_level": 0,
             "dataset": "Xor",
             "model": "ReluMlp",
             "model.ReluMlp.hidden_dim": 10,
