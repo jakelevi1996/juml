@@ -15,6 +15,8 @@ from juml.util.entropy_util import (
     binary_cross_entropy_from_probs,
     entropy_binary,
     entropy_categorical,
+    kl_binary_from_logits,
+    kl_categorical_from_logits,
 )
 from juml.util.math_util import (
     safe_divide,

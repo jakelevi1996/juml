@@ -34,3 +34,28 @@ def entropy_binary(x: torch.Tensor) -> torch.Tensor:
 
 def entropy_categorical(x: torch.Tensor, dim: int) -> torch.Tensor:
     return -torch.xlogy(x, x).sum(dim)
+
+def kl_binary_from_logits(
+    y: torch.Tensor,
+    t: torch.Tensor,
+) -> torch.Tensor:
+    s = y.sigmoid()
+    k = (
+        + (s - t) * y
+        + entropy_binary(s)
+        - entropy_binary(t)
+    )
+    return k
+
+def kl_categorical_from_logits(
+    y:      torch.Tensor,
+    t:      torch.Tensor,
+    dim:    int,
+) -> torch.Tensor:
+    s = y.softmax(dim)
+    k = (
+        + ((s - t) * y).sum(dim)
+        + entropy_categorical(s, dim)
+        - entropy_categorical(t, dim)
+    )
+    return k
